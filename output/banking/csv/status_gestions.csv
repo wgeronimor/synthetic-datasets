@@ -1,0 +1,5 @@
+status_id,name,is_final
+1,Open,False
+2,Won,True
+3,Lost,True
+4,Cancelled,True

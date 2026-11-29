@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "finance",
+  "name": "Finance",
+  "category": "Corporate Finance",
+  "summary": "Chart of accounts, cost centers, budgets, and journal entries.",
+  "description": "A compact corporate finance dataset for budget-versus-actual and general-ledger analysis.",
+  "domains": ["Financial Structure", "Planning", "Actuals"],
+  "generation_options": {
+    "budget_months": {"type": "integer", "default": 12, "minimum": 1, "maximum": 60},
+    "journal_entries": {"type": "integer", "default": 500, "minimum": 0}
+  },
+  "tables": [
+    {
+      "id": "chart_of_accounts",
+      "domain": "Financial Structure",
+      "name": "Chart of Accounts",
+      "description": "Accounts used to classify financial postings and budgets.",
+      "columns": [
+        {"name": "account_id", "type": "integer", "primary_key": true},
+        {"name": "account_code", "type": "text"},
+        {"name": "account_name", "type": "text"},
+        {"name": "account_type", "type": "text"}
+      ],
+      "fixed_rows": [
+        {"account_id": 1, "account_code": "1000", "account_name": "Cash", "account_type": "Asset"},
+        {"account_id": 2, "account_code": "1200", "account_name": "Accounts Receivable", "account_type": "Asset"},
+        {"account_id": 3, "account_code": "2000", "account_name": "Accounts Payable", "account_type": "Liability"},
+        {"account_id": 4, "account_code": "4000", "account_name": "Product Revenue", "account_type": "Revenue"},
+        {"account_id": 5, "account_code": "4100", "account_name": "Service Revenue", "account_type": "Revenue"},
+        {"account_id": 6, "account_code": "5000", "account_name": "Cost of Goods Sold", "account_type": "Expense"},
+        {"account_id": 7, "account_code": "6100", "account_name": "Salaries", "account_type": "Expense"},
+        {"account_id": 8, "account_code": "6200", "account_name": "Facilities", "account_type": "Expense"},
+        {"account_id": 9, "account_code": "6300", "account_name": "Technology", "account_type": "Expense"}
+      ]
+    },
+    {
+      "id": "cost_centers",
+      "domain": "Financial Structure",
+      "name": "Cost Centers",
+      "description": "Organizational units responsible for budgets and actual spend.",
+      "columns": [
+        {"name": "cost_center_id", "type": "integer", "primary_key": true},
+        {"name": "code", "type": "text"},
+        {"name": "name", "type": "text"},
+        {"name": "department", "type": "text"}
+      ],
+      "fixed_rows": [
+        {"cost_center_id": 1, "code": "CC-100", "name": "Executive Office", "department": "Corporate"},
+        {"cost_center_id": 2, "code": "CC-200", "name": "Sales West", "department": "Sales"},
+        {"cost_center_id": 3, "code": "CC-210", "name": "Sales East", "department": "Sales"},
+        {"cost_center_id": 4, "code": "CC-300", "name": "Operations", "department": "Operations"},
+        {"cost_center_id": 5, "code": "CC-400", "name": "Technology", "department": "Technology"},
+        {"cost_center_id": 6, "code": "CC-500", "name": "Finance", "department": "Finance"}
+      ]
+    },
+    {
+      "id": "budgets",
+      "domain": "Planning",
+      "name": "Budgets",
+      "description": "Monthly planned amounts by account and cost center.",
+      "columns": [
+        {"name": "budget_id", "type": "integer", "primary_key": true},
+        {"name": "period", "type": "date"},
+        {"name": "account_id", "type": "integer", "references": {"table": "chart_of_accounts", "column": "account_id"}},
+        {"name": "cost_center_id", "type": "integer", "references": {"table": "cost_centers", "column": "cost_center_id"}},
+        {"name": "amount", "type": "decimal"},
+        {"name": "currency", "type": "text"}
+      ]
+    },
+    {
+      "id": "journal_entries",
+      "domain": "Actuals",
+      "name": "Journal Entries",
+      "description": "Synthetic general-ledger postings used for actual financial reporting.",
+      "columns": [
+        {"name": "journal_entry_id", "type": "integer", "primary_key": true},
+        {"name": "posting_date", "type": "date"},
+        {"name": "account_id", "type": "integer", "references": {"table": "chart_of_accounts", "column": "account_id"}},
+        {"name": "cost_center_id", "type": "integer", "references": {"table": "cost_centers", "column": "cost_center_id"}},
+        {"name": "amount", "type": "decimal"},
+        {"name": "currency", "type": "text"},
+        {"name": "description", "type": "text"}
+      ]
+    }
+  ]
+}
+

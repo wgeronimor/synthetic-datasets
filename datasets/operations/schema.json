@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "operations",
+  "name": "Operations",
+  "category": "Business Operations",
+  "summary": "Facilities, work centers, production orders, capacity, and downtime events.",
+  "description": "A compact manufacturing operations dataset for throughput, schedule attainment, capacity, and reliability analysis.",
+  "domains": ["Organization & Capacity", "Production", "Reliability"],
+  "generation_options": {
+    "work_centers": {"type": "integer", "default": 12, "minimum": 1},
+    "production_orders": {"type": "integer", "default": 250, "minimum": 0},
+    "downtime_events": {"type": "integer", "default": 100, "minimum": 0}
+  },
+  "tables": [
+    {
+      "id": "facilities",
+      "domain": "Organization & Capacity",
+      "name": "Facilities",
+      "description": "Manufacturing sites that contain one or more work centers.",
+      "columns": [
+        {"name": "facility_id", "type": "integer", "primary_key": true},
+        {"name": "code", "type": "text"},
+        {"name": "name", "type": "text"},
+        {"name": "region", "type": "text"}
+      ],
+      "fixed_rows": [
+        {"facility_id": 1, "code": "VAN", "name": "Vancouver Plant", "region": "West"},
+        {"facility_id": 2, "code": "CAL", "name": "Calgary Plant", "region": "Prairies"},
+        {"facility_id": 3, "code": "TOR", "name": "Toronto Plant", "region": "Central"},
+        {"facility_id": 4, "code": "MTL", "name": "Montreal Plant", "region": "East"}
+      ]
+    },
+    {
+      "id": "work_centers",
+      "domain": "Organization & Capacity",
+      "name": "Work Centers",
+      "description": "Production lines with a defined daily output capacity.",
+      "columns": [
+        {"name": "work_center_id", "type": "integer", "primary_key": true},
+        {"name": "facility_id", "type": "integer", "references": {"table": "facilities", "column": "facility_id"}},
+        {"name": "name", "type": "text"},
+        {"name": "daily_capacity", "type": "integer"}
+      ]
+    },
+    {
+      "id": "production_orders",
+      "domain": "Production",
+      "name": "Production Orders",
+      "description": "Planned work assigned to a work center with quantity and schedule progress.",
+      "columns": [
+        {"name": "production_order_id", "type": "integer", "primary_key": true},
+        {"name": "work_center_id", "type": "integer", "references": {"table": "work_centers", "column": "work_center_id"}},
+        {"name": "product_code", "type": "text"},
+        {"name": "planned_quantity", "type": "integer"},
+        {"name": "completed_quantity", "type": "integer"},
+        {"name": "status", "type": "text"},
+        {"name": "start_date", "type": "date"},
+        {"name": "due_date", "type": "date"}
+      ]
+    },
+    {
+      "id": "downtime_events",
+      "domain": "Reliability",
+      "name": "Downtime Events",
+      "description": "Planned and unplanned interruptions recorded against work centers.",
+      "columns": [
+        {"name": "downtime_event_id", "type": "integer", "primary_key": true},
+        {"name": "work_center_id", "type": "integer", "references": {"table": "work_centers", "column": "work_center_id"}},
+        {"name": "event_date", "type": "date"},
+        {"name": "duration_minutes", "type": "integer"},
+        {"name": "reason", "type": "text"},
+        {"name": "planned", "type": "boolean"}
+      ]
+    }
+  ]
+}
+

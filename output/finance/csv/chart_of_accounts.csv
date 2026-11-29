@@ -1,0 +1,10 @@
+account_id,account_code,account_name,account_type
+1,1000,Cash,Asset
+2,1200,Accounts Receivable,Asset
+3,2000,Accounts Payable,Liability
+4,4000,Product Revenue,Revenue
+5,4100,Service Revenue,Revenue
+6,5000,Cost of Goods Sold,Expense
+7,6100,Salaries,Expense
+8,6200,Facilities,Expense
+9,6300,Technology,Expense

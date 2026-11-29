@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic Dataset Repository</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Analytics-ready sample data</p>
+      <h1 id="catalog-title">Synthetic Dataset Repository</h1>
+      <p id="catalog-description" class="hero-copy">Relational datasets for prototypes, demos, and data engineering practice.</p>
+    </div>
+  </header>
+  <main class="container section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Catalog</p>
+        <h2>Choose a dataset</h2>
+      </div>
+      <p class="muted">Each dataset has an independent schema, generator, and CSV output.</p>
+    </div>
+    <div id="dataset-grid" class="dataset-grid" aria-live="polite"></div>
+    <noscript><p class="notice">JavaScript is required to display the dataset catalog.</p></noscript>
+  </main>
+  <script src="site-data/catalog.js"></script>
+  <script src="assets/catalog.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,13 @@
+work_center_id,facility_id,name,daily_capacity
+1,1,VAN-Line-1,409
+2,2,CAL-Line-1,446
+3,3,TOR-Line-1,1162
+4,4,MTL-Line-1,1142
+5,1,VAN-Line-2,1457
+6,2,CAL-Line-2,845
+7,3,TOR-Line-2,1365
+8,4,MTL-Line-2,363
+9,1,VAN-Line-3,1543
+10,2,CAL-Line-3,916
+11,3,TOR-Line-3,890
+12,4,MTL-Line-3,1018

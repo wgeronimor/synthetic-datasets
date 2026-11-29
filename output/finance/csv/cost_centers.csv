@@ -1,0 +1,7 @@
+cost_center_id,code,name,department
+1,CC-100,Executive Office,Corporate
+2,CC-200,Sales West,Sales
+3,CC-210,Sales East,Sales
+4,CC-300,Operations,Operations
+5,CC-400,Technology,Technology
+6,CC-500,Finance,Finance
