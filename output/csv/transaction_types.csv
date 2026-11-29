@@ -1,0 +1,6 @@
+transaction_type_id,name
+1,Card Purchase
+2,ATM Withdrawal
+3,Direct Deposit
+4,Loan Payment
+5,Interest Credit

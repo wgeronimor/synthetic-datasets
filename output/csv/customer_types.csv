@@ -1,0 +1,5 @@
+customer_type_id,name
+1,Individual
+2,Small Business
+3,Corporate
+4,Government

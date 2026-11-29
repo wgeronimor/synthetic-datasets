@@ -1,0 +1,6 @@
+product_sub_type_id,product_type_id,name
+1,1,Checking Account
+2,1,Savings Account
+3,2,Rewards Visa
+4,3,Personal Loan
+5,4,Money Market Fund
