@@ -3,6 +3,7 @@ from __future__ import annotations
 import tempfile
 import unittest
 import zipfile
+import re
 from datetime import date
 from pathlib import Path
 
@@ -80,8 +81,21 @@ class RepositoryTests(unittest.TestCase):
             (ROOT / path).read_text(encoding="utf-8")
             for path in ("index.html", "dataset.html", "assets/catalog.js", "assets/viewer.js")
         )
-        for forbidden in ("https://", "http://", "React", "<x-dc", "<sc-for", "support.js"):
+        for forbidden in ("React", "<x-dc", "<sc-for", "support.js"):
             self.assertNotIn(forbidden, combined)
+        self.assertIsNone(re.search(r"(?:src|href)=[\"']https?://", combined))
+
+    def test_expected_relationship_counts(self):
+        expected = {"banking": 24, "operations": 3, "finance": 4}
+        for dataset_id, relationship_count in expected.items():
+            schema = read_json(ROOT / "datasets" / dataset_id / "schema.json")
+            actual = sum(
+                1
+                for table in schema["tables"]
+                for column in table["columns"]
+                if column.get("references")
+            )
+            self.assertEqual(actual, relationship_count)
 
     @staticmethod
     def _small_overrides(dataset_id):

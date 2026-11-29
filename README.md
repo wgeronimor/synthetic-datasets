@@ -19,7 +19,7 @@ Generate selected datasets or override a dataset-specific option:
 ./venv/bin/python generate_datasets.py banking finance --set banking.customers=500
 ```
 
-CSV files are written to `output/<dataset>/csv/`, with a `<dataset>-csv.zip` archive for downloading the complete dataset at once. Open `index.html` directly in a browser to browse the catalog, schemas, preview rows, and downloads. No web server is required.
+CSV files are written to `output/<dataset>/csv/`, with a `<dataset>-csv.zip` archive for downloading the complete dataset at once. Open `index.html` directly in a browser to browse the catalog, schemas, preview rows, interactive entity relationship diagrams, and downloads. Each ERD can also be exported as a standalone SVG. No web server is required.
 
 ## Add a dataset
 
